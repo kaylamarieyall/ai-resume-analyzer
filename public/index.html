@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ========================================
+         HEADER SECTION
+         ======================================== -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="header-title">🤖 AI Resume Analyzer</h1>
+        <p class="header-subtitle">
+          Compare your resume to a job description and get clear, ATS-friendly
+          improvement suggestions.
+        </p>
+      </div>
+    </header>
+
+    <!-- ========================================
+         MAIN CONTAINER
+         ======================================== -->
+    <div class="container">
+      <!-- INPUT SECTION: Resume and Job Description Inputs -->
+      <section class="input-section">
+        <div class="input-grid">
+          <!-- Resume Text Area -->
+          <div class="input-group">
+            <label for="resumeInput" class="input-label">📄 Paste Your Resume</label>
+            <textarea
+              id="resumeInput"
+              class="textarea"
+              placeholder="Paste your entire resume here. Include all relevant experience, skills, and achievements..."
+              rows="10"
+            ></textarea>
+          </div>
+
+          <!-- Job Description Text Area -->
+          <div class="input-group">
+            <label for="jobInput" class="input-label">💼 Paste Job Description</label>
+            <textarea
+              id="jobInput"
+              class="textarea"
+              placeholder="Paste the complete job description here. Include all requirements, responsibilities, and desired qualifications..."
+              rows="10"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Analyze Button -->
+        <button id="analyzeBtn" class="analyze-btn">
+          🚀 Analyze Resume
+        </button>
+
+        <!-- Note about the estimate -->
+        <p class="disclaimer">
+          ⓘ Note: The ATS score is an estimate based on keyword matching and
+          structure analysis. It's not an official ATS result from specific
+          applicant tracking systems.
+        </p>
+      </section>
+
+      <!-- LOADING STATE -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">🔄 Analyzing your resume...</p>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div id="errorMessage" class="error-message hidden"></div>
+
+      <!-- ========================================
+           RESULTS SECTION
+           ======================================== -->
+      <section id="resultsSection" class="results-section hidden">
+        <h2 class="results-title">📊 Your Analysis Results</h2>
+
+        <!-- Results Grid: Shows all analysis results in card format -->
+        <div class="results-grid">
+          <!-- 1. ATS MATCH SCORE CARD -->
+          <div class="result-card score-card">
+            <h3 class="result-card-title">ATS Match Score</h3>
+            <div class="score-display">
+              <div class="score-circle">
+                <div class="score-value">
+                  <span id="scoreValue">--</span>
+                  <span class="score-percent">%</span>
+                </div>
+              </div>
+              <p id="scoreInterpretation" class="score-interpretation"></p>
+            </div>
+          </div>
+
+          <!-- 2. MISSING KEYWORDS CARD -->
+          <div class="result-card">
+            <h3 class="result-card-title">🔑 Missing Keywords</h3>
+            <p class="card-description">
+              Add these important keywords from the job description to improve
+              your ATS score:
+            </p>
+            <ul id="missingKeywordsList" class="keyword-list"></ul>
+          </div>
+
+          <!-- 3. TOP STRENGTHS CARD -->
+          <div class="result-card">
+            <h3 class="result-card-title">⭐ Top Strengths</h3>
+            <p class="card-description">
+              Your resume aligns well with these aspects of the job:
+            </p>
+            <ul id="strengthsList" class="strength-list"></ul>
+          </div>
+
+          <!-- 4. BULLET REWRITE SUGGESTIONS CARD -->
+          <div class="result-card">
+            <h3 class="result-card-title">✏️ Bullet Rewrite Suggestions</h3>
+            <p class="card-description">
+              Here are improved versions of your resume bullets optimized for
+              ATS and job fit:
+            </p>
+            <ul id="bulletRewritesList" class="bullet-list"></ul>
+          </div>
+
+          <!-- 5. PROFESSIONAL SUMMARY CARD -->
+          <div class="result-card">
+            <h3 class="result-card-title">📝 Improved Professional Summary</h3>
+            <p class="card-description">
+              Here's a professional summary tailored to this job:
+            </p>
+            <p id="summarySuggestion" class="summary-text"></p>
+            <button class="copy-btn" onclick="copySummary()">
+              📋 Copy Summary
+            </button>
+          </div>
+
+          <!-- 6. ACTION PLAN CARD -->
+          <div class="result-card">
+            <h3 class="result-card-title">🎯 Next Steps</h3>
+            <p class="card-description">
+              Follow these actionable steps to improve your resume fit:
+            </p>
+            <ol id="nextStepsList" class="steps-list"></ol>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="results-actions">
+          <button id="newAnalysisBtn" class="new-analysis-btn">
+            🔄 Analyze Another Resume
+          </button>
+          <button class="download-btn" onclick="downloadResults()">
+            📥 Download Results
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+      <p>
+        Made with ❤️ using OpenAI API | All data is processed securely and not
+        stored
+      </p>
+    </footer>
+
+    <!-- Load JavaScript (all logic here) -->
+    <script src="script.js"></script>
+  </body>
+</html>
